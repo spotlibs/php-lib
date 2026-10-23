@@ -9,6 +9,8 @@ use Spotlibs\PhpLib\Exceptions\ParameterException;
 
 class GraphQLQueryBuilderTest extends TestCase
 {
+    use \Tests\RestoresHandlers;
+
     public function createApplication()
     {
         return require __DIR__.'/../../bootstrap/app.php';

@@ -1,17 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
          bootstrap="vendor/autoload.php"
          cacheResultFile=".phpunit.cache/test-results"
          executionOrder="depends,defects"
-         forceCoversAnnotation="false"
-         beStrictAboutCoversAnnotation="true"
+         resolveDependencies="true"
+         beStrictAboutCoverageMetadata="true"
          beStrictAboutOutputDuringTests="true"
          beStrictAboutTodoAnnotatedTests="true"
-         convertDeprecationsToExceptions="true"
          failOnRisky="true"
-         failOnWarning="true"
-         verbose="true">
+         failOnWarning="true">
     <testsuites>
         <testsuite name="default">
             <directory>tests</directory>
@@ -19,11 +17,11 @@
     </testsuites>
     <php>
         <env name="APP_NAME" value="SPOTLIBS_MICROSERVICE"/>
+        <env name="APP_ENV" value="local"/>
         <env name="APP_DEBUG" value="TRUE"/>
     </php>
 
-    <coverage cacheDirectory=".phpunit.cache/code-coverage"
-              processUncoveredFiles="true">
+    <source>
         <include>
             <directory suffix=".php">src</directory>
             <file>src/Libraries/Client.php</file>
@@ -41,5 +39,11 @@
             <directory suffix=".php">src/Validations</directory>
             <directory suffix=".php">src/Libraries/StorageDrivers</directory>
         </exclude>
+    </source>
+
+    <coverage>
+        <report>
+            <clover outputFile="report_coverage.xml"/>
+        </report>
     </coverage>
 </phpunit>

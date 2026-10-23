@@ -9,6 +9,8 @@ use Spotlibs\PhpLib\Libraries\Storage\StorageResult;
 
 class StorageResultTest extends TestCase
 {
+    use \Tests\RestoresHandlers;
+
     public function createApplication()
     {
         return require __DIR__.'/../../../bootstrap/app.php';

@@ -11,6 +11,8 @@ use TypeError;
 
 class DtosTest extends TestCase
 {
+    use \Tests\RestoresHandlers;
+
     public function createApplication()
     {
         return require __DIR__.'/../../bootstrap/app.php';

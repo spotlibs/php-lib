@@ -17,6 +17,8 @@ use GuzzleHttp\Handler\MockHandler;
 
 class ClientExternalTest extends TestCase
 {
+    use \Tests\RestoresHandlers;
+
     public function createApplication()
     {
         return require __DIR__.'/../../bootstrap/app.php';

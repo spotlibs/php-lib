@@ -13,6 +13,8 @@ use Mockery;
 
 class NfsDriverTest extends TestCase
 {
+    use \Tests\RestoresHandlers;
+
     private string $tempDir;
 
     public function createApplication()

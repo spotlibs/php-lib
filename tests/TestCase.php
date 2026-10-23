@@ -8,6 +8,8 @@ use Laravel\Lumen\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
 {
+    use RestoresHandlers;
+
     /**
      * Creates the application.
      *
